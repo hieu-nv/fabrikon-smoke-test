@@ -1,0 +1,59 @@
+schemaVersion: 0.2.0
+name: hieu-nv-fabrikon-smoke-test
+description: Fabrikon factory configuration for hieu-nv/fabrikon-smoke-test
+repositories:
+    - owner: hieu-nv
+      name: fabrikon-smoke-test
+workerDefaults:
+    harness:
+        type: antigravity
+        model: gemini-4-carbon-medium
+        reasoningLevel: medium
+    runner: ubuntu-agy
+x-fabrikon-policy:
+    protectedPaths:
+        - auth/**
+        - migrations/**
+        - .github/**
+        - infra/**
+    maxAutoSkipFiles: 5
+    maxAutoSkipLines: 200
+    maxTestRetries: 3
+    maxReviewCycles: 2
+    maxRunWallTime: 45m0s
+    maxTurnsPerAttempt: 40
+    maxTokensPerAttempt: 200000
+    notifyHandles: []
+    stuckThresholds:
+        queueStarvedAfter: 15m0s
+        approvalOverdueAfter: 4h0m0s
+        logSilentAfter: 10m0s
+blueprint:
+    worker: foreman
+    start:
+        to: plan
+    stages:
+        implement:
+            worker: implement
+            prompt:
+                file: stages/implement.md
+            to: review
+        plan:
+            worker: plan
+            prompt:
+                file: stages/plan.md
+            to: implement
+        review:
+            worker: review
+            prompt:
+                file: stages/review.md
+            to:
+                - stage: ship
+                  when: Review verdict is approve
+                - stage: implement
+                  when: Review verdict is changes_requested
+        ship:
+            worker: implement
+            prompt:
+                file: stages/ship.md
+            to: end

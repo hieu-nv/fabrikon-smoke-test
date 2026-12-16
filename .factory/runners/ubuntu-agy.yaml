@@ -1,0 +1,11 @@
+description: Fabrikon linux runner (ubuntu-agy)
+platform:
+    os: linux
+    arch: x86_64
+    linux:
+        dockerImage: ghcr.io/fabrikon/runner:latest
+x-fabrikon-runner:
+    harnessTags:
+        - antigravity
+    repoTags:
+        - fabrikon-smoke-test
