@@ -7,7 +7,7 @@ repositories:
 workerDefaults:
     harness:
         type: antigravity
-        model: gemini-4-carbon-medium
+        model: gemini-4-hydrogen-medium
         reasoningLevel: medium
     runner: ubuntu-agy
 x-fabrikon-policy:
